@@ -1,125 +1,244 @@
+/* Oneulog site. Art, faces and type are the app's own. Two themes: Petal (default) and Campfire (?look=camp). */
+@font-face { font-family: Nunito; font-weight: 600; font-display: block; src: url(fonts/Nunito-SemiBold.woff2) format('woff2') }
+@font-face { font-family: Nunito; font-weight: 800; font-display: block; src: url(fonts/Nunito-ExtraBold.woff2) format('woff2') }
+@font-face { font-family: 'Round KR'; font-weight: 800; font-display: block; src: url(fonts/RoundKR-ExtraBold.woff2) format('woff2') }
+
 :root {
   color-scheme: light dark;
-  --sky: #e8eef6;
-  --paper: #fff;
-  --ink: #0c1b31;
-  --muted: #475d77;
-  --brand: #013f9d;
-  --link: #013f9d;
-  --teal: #056c67;
-  --fold: #99ded6;
-  --line: #c6d4e5;
-  --serif: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
-  font: 100%/1.65 system-ui, -apple-system, sans-serif;
-  background: var(--sky);
-  color: var(--ink);
+  /* Petal: the night sky, the ribbon, the app's blue. Every wall is one solid colour. */
+  --night: #2e2442; --wall: #d92e52; --wall-deep: #a11a3a;
+  --glow: #ffe08a;
+  --paper: #fff; --ink: #2b1c35; --line: #c9c9c9; --hover: #ececec;
+  --scene: url(img/scene-petal.webp); --scene-phone: url(img/scene-petal-phone.webp);
+  /* Where one place meets the next: scallops in Petal, treetops in Campfire */
+  --scallop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 32'%3E%3Cpath d='M0 33V32a32 32 0 0 1 64 0v1z'/%3E%3C/svg%3E");
+  --trees: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 32'%3E%3Cpath d='M0 33V32L24.5 3.5a4.6 4.6 0 0 1 7 0L56 32v1z'/%3E%3C/svg%3E");
+  --edge: var(--scallop); --edge-w: 64px; --edge-h: 32px;
+  --sans: Nunito, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', system-ui, sans-serif;
+  --round: Nunito, 'Round KR', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', system-ui, sans-serif;
+  --page: Georgia, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', serif;
+  /* Five sizes */
+  --t-big: clamp(2.875rem, 1.35rem + 5.6vw, 6rem); --t-title: clamp(2.25rem, 1.5rem + 2.9vw, 3.75rem); --t-mid: 2rem; --t-text: 1.25rem; --t-small: 1rem;
+  --gutter: 1.25rem;
+}
+:root[data-look=camp] {
+  --night: #072026; --wall: #1f5a41; --wall-deep: #0f3a28;
+  --glow: #f6d98e;
+  --ink: #16241d;
+  --scene: url(img/scene-camp.webp); --scene-phone: url(img/scene-camp-phone.webp);
+  --edge: var(--trees); --edge-w: 56px;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
-    --sky: #070a13;
-    --paper: #131926;
-    --ink: #f8fafc;
-    --muted: #a8b8cc;
-    --brand: #165ac9;
-    --link: #92b9ff;
-    --teal: #74dfcf;
-    --fold: #32716d;
-    --line: #334158;
-  }
+  :root { --paper: #120b1b; --ink: #fff5f9; --line: #5a5266; --hover: #2c2338 }
+  :root[data-look=camp] { --paper: #030b0d; --ink: #f6f3e8; --line: #46585b; --hover: #19292c }
 }
+
 * { box-sizing: border-box }
-body, h1, h2, p, figure, ol { margin: 0 }
-a { color: var(--link); font-weight: 650; text-underline-offset: .24em }
-a:hover { text-decoration-thickness: 2px }
-a:focus-visible, summary:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; border-radius: 4px }
-.edition { width: min(69rem, 90%); margin-inline: auto; overflow-wrap: anywhere }
+html { background: var(--night); -webkit-text-size-adjust: 100%; scrollbar-width: thin; scrollbar-color: #8a8192 transparent }
+body, h1, h2, p, ul, ol { margin: 0 }
+ul, ol { padding: 0; list-style: none }
+body { font: 600 var(--t-text)/1.5 var(--sans); color: var(--ink); background: var(--night); -webkit-font-smoothing: antialiased }
+img { display: block; max-width: 100% }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent }
+a { color: inherit; text-underline-offset: .2em }
+:focus-visible { outline: 3px solid var(--glow); outline-offset: 3px }
+[hidden], html:not(.js) .js-only { display: none !important }
+:root[data-look=camp] .only-petal, :root:not([data-look=camp]) .only-camp { display: none !important }
+
+/* One language at a time. A plain fragment keeps the choice shareable, with nothing stored. */
+#ko { display: none; word-break: keep-all }
+#ko:target, #ko:has(:target) { display: block }
+#ko:target + #en, #ko:has(:target) + #en { display: none }
 .edition:focus, main:focus { outline: none }
-/* Ordinary fragment links make the language shareable without a script or preference cookie. */
-#ko { display: none; word-break: keep-all; --serif: 'Apple SD Gothic Neo', system-ui, sans-serif }
-#ko:target { display: block }
-#ko:target + #en { display: none }
-#ko:has(:target) { display: block }
-#ko:has(:target) + #en { display: none }
-.skip { position: absolute; left: 1rem; top: -10rem; padding: .6rem 1rem; z-index: 1; background: var(--paper) }
+
+.wrap { width: 100%; max-width: calc(75rem + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter) }
+.skip { position: absolute; left: var(--gutter); top: -10rem; z-index: 9; padding: .75rem 1.25rem; border-radius: 99px; background: #fff; color: #2b1c35 }
 .skip:focus { top: 1rem }
-header, nav, footer, .brand, .switch, .actions, .button, figcaption { display: flex; align-items: center; flex-wrap: wrap }
-header, figcaption { justify-content: space-between }
-header { padding-block: 1.7rem; gap: .75rem }
-.brand, nav a, footer a { text-decoration: none; color: var(--ink) }
-.brand { font: 800 1.5rem/1.4 ui-rounded, system-ui, sans-serif; letter-spacing: -.045em; gap: .55rem }
-.mark { width: 1.5rem; height: 1.75rem; border-radius: .35rem; background: var(--brand); position: relative }
-.mark::after { content: ''; position: absolute; left: 24%; bottom: 24%; height: .15rem; width: 52%; background: white; box-shadow: 0 -.34rem 0 white; border-radius: 1rem }
-nav, footer { font-size: .94rem; gap: clamp(.85rem, 3vw, 2rem) }
-nav a, footer a { display: inline-flex; align-items: center; min-height: 2.75rem }
-nav a:hover, footer a:hover, nav [aria-current] { color: var(--link); text-decoration: underline }
-.switch { border-radius: 2rem; padding-inline: 1rem; background: var(--paper); font-size: .88rem; color: var(--link) }
-footer { margin-top: clamp(3rem, 6vw, 6rem); padding: 1.4rem 0 2rem; color: var(--muted); border-top: 1px solid var(--line); row-gap: .25rem }
-footer span { margin-right: auto }
-.hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 6%; align-items: center; padding-block: clamp(2rem, 6.7vw, 6rem) }
-.eyebrow { font-size: .88rem; color: var(--teal); font-weight: 730; letter-spacing: .035em }
-h1, .entry { font-family: var(--serif); text-wrap: balance }
-h1 { font-size: clamp(2.6rem, 5.65vw, 4.5rem); line-height: 1.06; font-weight: 500; letter-spacing: -.052em; margin-block: .25em .36em }
-:lang(ko) h1 { font-weight: 730; font-size: clamp(2.15rem, 4.5vw, 3.6rem); line-height: 1.23; letter-spacing: -.065em }
-.lead { font-size: clamp(1.1rem, 1.68vw, 1.3rem); color: var(--muted); max-width: 40ch; text-wrap: pretty }
-.actions { margin-top: 1.9rem; gap: 1.5rem; row-gap: .5rem }
-.actions a { display: inline-flex; align-items: center; min-height: 2.75rem }
-.button { color: white; background: var(--brand); border-radius: 1rem; padding: .72rem 1.25rem; gap: 1.1rem; text-decoration: none }
-.button:hover { box-shadow: 0 0 0 3px var(--fold) }
-.button span { font-size: 1.28rem; line-height: 1 }
-.paper, .mark { --cut: .54rem; clip-path: polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%) }
-.paper { --cut: 2.25rem; background: var(--paper); border-radius: 1.6rem 0 1.6rem 1.6rem; padding: clamp(1.45rem, 3vw, 2.6rem); position: relative }
-.paper::before, .mark::before { content: ''; position: absolute; inset: 0 0 auto auto; width: var(--cut); height: var(--cut); background: var(--fold); border-radius: 0 0 0 22% }
-figcaption { gap: .5rem; margin-right: .55rem; font-size: 1.08rem; letter-spacing: -.02em }
-figcaption span { color: var(--teal); font-size: .8rem; font-weight: 650 }
-.week { display: grid; grid-template-columns: repeat(7,1fr); margin: 1.5rem -.5rem 1.15rem; text-align: center; font-size: .78rem; color: var(--muted) }
-.week b { display: grid; place-items: center; width: min(2.4rem, 100%); aspect-ratio: 1; margin: .4rem auto 0; border-radius: 50%; font-size: 1rem; color: var(--ink); font-variant-numeric: tabular-nums }
-.selected b { color: white; background: var(--brand) }
-.event { border-top: 1px solid var(--line); padding-top: 1.1rem; font-size: .94rem; font-weight: 620 }
-.event time { color: var(--teal); margin-right: .52rem }
-.entry { margin-top: .85rem; font-size: clamp(1.35rem,2.25vw,1.78rem); line-height: 1.35; letter-spacing: -.022em }
-:lang(ko) .entry { font-size: clamp(1.15rem,1.8vw,1.4rem); line-height: 1.55 }
-.features { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3,1fr); gap: 5%; counter-reset: step }
-.features li { counter-increment: step; border-top: 1px solid var(--line); padding-top: 1.35rem }
-.features h2::before { content: counter(step, decimal-leading-zero) / '';  color: var(--teal); margin-right: .8rem; font-size: .85rem; font-variant-numeric: tabular-nums }
-h2, summary { font-size: 1.2rem; line-height: 1.4; letter-spacing: -.026em; font-weight: 730 }
-h2 + p, details p { margin-top: .6rem; color: var(--muted); text-wrap: pretty }
-.document { max-width: 44rem; margin: clamp(1.75rem, 5vw, 4.5rem) auto 0 }
-.document .lead { max-width: none; font-size: 1.2rem }
-.document section, .faq { margin-top: 2.35rem }
-.document h2 { font-size: 1.35rem }
-.document section p, .faq p { font-size: 1.06rem; line-height: 1.76 }
-.faq { border-bottom: 1px solid var(--line) }
-details { border-top: 1px solid var(--line) }
-summary { padding: 1.2rem .25rem 1.2rem 0; color: var(--ink); cursor: pointer }
-summary::marker { color: var(--teal); font-size: .85em }
-summary:hover, details[open] summary { color: var(--link) }
-details p { margin: -.25rem 0 1.5rem }
-.mail { overflow-wrap: anywhere }
-.contact p + p { margin-top: .8rem }
-@media (max-width: 52rem) {
-  .edition { max-width: 39rem }
-  .hero, .features { grid-template-columns: 1fr; gap: 2rem }
-  .hero { padding-bottom: 2.5rem }
-  .features { gap: 1.5rem }
-  .hero h1 { font-size: clamp(2.3rem, 9.6vw, 4rem) }
-  :lang(ko) .hero h1 { font-size: clamp(2rem, 8vw, 3.4rem) }
-  .lead { max-width: 45ch }
-  .entry { text-wrap: pretty }
-  .actions { margin-top: 1.3rem }
-  header { padding-block: 1.2rem }
+
+h1, h2, .card span { font-family: var(--round); font-weight: 800; letter-spacing: -.035em; text-wrap: balance }
+/* Big letters carry space on their left, so each title is pulled back to the page's edge */
+h1, h2 { margin-left: calc(1.5px - var(--pull, 0em)) }
+h1 { font-size: var(--t-big); line-height: 1 }
+h2 { font-size: var(--t-title); line-height: 1.06 }
+h1:lang(ko), h2:lang(ko), .card span:lang(ko) { letter-spacing: -.055em }
+h1:lang(ko) { line-height: 1.16; font-size: calc(var(--t-big) * .86) }
+h2:lang(ko) { line-height: 1.2; font-size: calc(var(--t-title) * .92) }
+p { text-wrap: pretty }
+
+/* Header, on the night sky of every page */
+.top { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; align-items: center; gap: .75rem; height: 5.5rem; color: #fff }
+.brand { display: block; margin: 0 auto 0 -.625rem; border-radius: .5rem }
+.logo { display: flex; align-items: center; gap: .5rem; height: 2.75rem }
+.logo img { flex: none; max-width: none }
+.logo img:first-child { width: 2.75rem; height: 2.75rem }
+.logo img:last-child { width: auto; height: 2.1rem; translate: 0 .18rem }
+.top nav { --pad: .9rem; display: flex; gap: .25rem; margin-right: calc(-1 * var(--pad)) }
+.top nav a { display: grid; place-items: center; min-width: 2.75rem; height: 2.75rem; padding-inline: var(--pad); border-radius: 99px; font-size: var(--t-small); text-decoration: none }
+.top nav a:hover { text-decoration: underline; text-decoration-thickness: 2px }
+.top nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .45em }
+.themes { display: flex; gap: .25rem; padding: .25rem; border-radius: 99px; background: #fff; color: #2b1c35 }
+.themes button { display: flex; align-items: center; gap: .4rem; height: 2.75rem; padding: 0 1rem 0 .35rem; border-radius: 99px; font-size: var(--t-small); font-weight: 800 }
+.themes img { width: 2.25rem; height: 2.25rem }
+.themes [aria-pressed=true] { background: var(--wall); color: #fff }
+
+/* Home: the world. The scene is drawn from the bottom right, and its flat sky runs on above it. */
+.hero { position: relative; display: grid; min-height: min(100svh, 66rem); background: var(--night); color: #fff; overflow: hidden }
+.scene { position: absolute; right: 0; bottom: 0; width: max(100%, 82rem); aspect-ratio: 2880 / 1224; background: var(--scene) 100% 100% / cover no-repeat; -webkit-mask-image: linear-gradient(transparent, #000 9%); mask-image: linear-gradient(transparent, #000 9%) }
+.hero .wrap { position: relative; padding-top: 7.5rem }
+.hero .lead { max-width: 27rem; margin-top: 1.5rem }
+.store { display: block; width: fit-content; margin-top: 2rem; border-radius: .75rem }
+.store img { width: auto; height: 3.75rem }
+
+/* Every place rises over the one before it */
+.page::before, .looks::before, .stays::before, .doc::before, .foot::before, .card span::before { content: ''; position: absolute; inset: auto 0 100%; height: var(--edge-h); margin-bottom: -1px; background: inherit; -webkit-mask: var(--edge) 50% 100% / var(--edge-w) var(--edge-h) repeat-x; mask: var(--edge) 50% 100% / var(--edge-w) var(--edge-h) repeat-x }
+
+/* Rooms: one solid wall each, and the thing itself */
+.room { position: relative; color: #fff; background: var(--wall) }
+.say > p { margin-top: 1rem; max-width: 26rem }
+
+/* The sheet: a draft you can change and confirm */
+.page { overflow-x: clip }
+.sheet { position: relative; padding: 2rem; border-radius: 2rem; background: var(--paper); color: var(--ink); box-shadow: 0 .75rem 0 var(--wall-deep); font-family: var(--page) }
+.date { font: 800 var(--t-small)/1.5 var(--sans); min-height: 1.5rem }
+.entry-title { margin-top: .25rem; font-size: var(--t-mid); line-height: 1.2; font-weight: 700; letter-spacing: -.01em }
+.faces { display: flex; gap: .75rem; margin: 1.25rem 0 1.5rem }
+.faces button { display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 1.35rem }
+.faces img { width: 3.5rem; height: 3.5rem }
+.faces [aria-pressed=true] { background: var(--wall) }
+.entry { position: relative; min-height: 8rem; line-height: 1.6; font-weight: 400; caret-color: var(--wall); border-radius: .5rem }
+.entry.is-blank::before { content: attr(data-blank); position: absolute; inset: 0; pointer-events: none }
+.entry p + p { margin-top: 1rem }
+.entry[contenteditable] { cursor: text }
+.sheet :focus-visible { outline-color: var(--ink) }
+.entry:focus-visible { outline-width: 2px; outline-offset: .6rem }
+.confirm, .button { display: inline-grid; place-items: center; min-height: 3.5rem; margin-top: 1.5rem; padding: 0 2rem; border-radius: 99px; background: var(--wall); color: #fff; font: 800 var(--t-text)/1.2 var(--sans); text-decoration: none }
+.confirm:hover, .button:hover { background: var(--wall-deep) }
+.stamps { position: absolute; top: -2.25rem; right: -1rem; width: 12rem; pointer-events: none }
+.stamp { width: 100%; height: auto; rotate: 9deg; opacity: 0; scale: 1.7 }
+.sheet.is-confirmed .stamp { opacity: 1; scale: 1; transition: scale .34s cubic-bezier(.3, 1.6, .5, 1), opacity .1s }
+.sheet.is-confirmed { animation: thump .34s .16s cubic-bezier(.3, 1.5, .5, 1) }
+@keyframes thump { 30% { translate: 0 .5rem; box-shadow: 0 .25rem 0 var(--wall-deep) } }
+
+/* Pick a look: two big pictures, each one a small copy of this page in its own colours */
+.looks { background: var(--paper); color: var(--ink) }
+.looks .wrap { padding-block: 5rem 8.5rem }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem }
+.card { --c: #d92e52; --deep: #a11a3a; --edge: var(--scallop); --w: 32px; position: relative; overflow: hidden; border-radius: 2rem; background: var(--c); box-shadow: 0 .75rem 0 var(--deep); color: #fff; text-align: left }
+.card.camp { --c: #1f5a41; --deep: #0f3a28; --edge: var(--trees); --w: 28px }
+.card img { width: 100%; height: auto }
+.card span { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 2rem; background: inherit; font-size: var(--t-mid); line-height: 1.2 }
+.card span::before { --edge-h: 16px; --edge-w: var(--w) }
+.card span::after { content: ''; width: 2.25rem; height: 2.25rem; border: 3px solid #fff; border-radius: 50% }
+.card[aria-pressed=true] span::after { background: #fff; box-shadow: inset 0 0 0 5px var(--c) }
+.card[aria-pressed=true] { cursor: default }
+.card[aria-pressed=false]:active { translate: 0 .5rem; box-shadow: 0 .25rem 0 var(--deep) }
+@media (hover: hover) { .card[aria-pressed=false]:hover { background: var(--deep) } }
+
+/* The last room: the app itself, sinking into the footer */
+.stays { background: var(--night) }
+.phone { overflow: hidden; background: #0e0a16 }
+.phone div { height: 100%; overflow: hidden; background: #fef9f5 }
+.phone img { width: 100%; height: auto }
+:root[data-look=camp] .phone { background: #01090b }
+:root[data-look=camp] .phone div { background: #fbf8ef }
+
+.foot { position: relative; background: var(--wall); color: #fff; font-size: var(--t-small) }
+.foot .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 2rem; padding-block: 1.5rem 2rem }
+.foot p { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem }
+.foot nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem }
+.foot nav a { display: grid; align-items: center; min-width: 2.75rem; min-height: 2.75rem; text-decoration: none }
+.foot nav a:hover { text-decoration: underline; text-decoration-thickness: 2px }
+
+/* Support and privacy: somebody from the app looks over the edge of plain paper */
+.band { background: var(--night); color: #fff; overflow: hidden }
+.band .wrap { position: relative; height: 22rem; padding-top: 7.5rem }
+.peek { --hide: 22%; position: absolute; right: var(--gutter); bottom: 0; width: 18rem; height: auto; translate: 0 calc(var(--hide) - var(--edge-h)) }
+/* Only the chin is behind the paper, so each face shows its mouth */
+.peek-beanie { --hide: 14% }
+.peek-wolf { --hide: 17% }
+.doc { position: relative; padding-block: 2.5rem 5rem; background: var(--paper); color: var(--ink) }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem }
+.actions .button { margin-top: 0 }
+.gist li { padding-block: .2rem; font-weight: 800 }
+/* Rows light up from one edge of the page to the other, and their words keep to its left edge */
+.rows { margin-top: 2rem; border-top: 1px solid var(--line) }
+details { border-bottom: 1px solid var(--line) }
+summary, .answer { padding-inline: max(var(--gutter), calc((100% - 75rem) / 2)) }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; padding-block: .75rem; list-style: none; cursor: pointer; font-weight: 800 }
+summary::-webkit-details-marker { display: none }
+summary::after { content: ''; flex: none; width: .7rem; height: .7rem; margin-right: .35rem; border: solid currentColor; border-width: 0 3px 3px 0; border-radius: 1px; rotate: 45deg; translate: 0 -.15rem }
+details[open] summary::after { rotate: 225deg; translate: 0 .15rem }
+@media (hover: hover) { summary:hover { background: var(--hover) } }
+.answer { padding-block: .25rem 1.75rem; line-height: 1.6 }
+.answer > * { max-width: 46rem }
+.steps-list { display: grid; gap: .75rem; counter-reset: n }
+.steps-list li { counter-increment: n; display: grid; grid-template-columns: 2rem 1fr; gap: .75rem }
+.steps-list li::before { content: counter(n); display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--wall); color: #fff; font-weight: 800; font-size: var(--t-small) }
+.works { margin-top: 2rem; font-size: var(--t-small) }
+.doc :focus-visible { outline-color: var(--ink) }
+
+/* Phone */
+@media (max-width: 47.99rem) {
+  :root { --t-mid: 1.75rem; --t-text: 1.125rem; --edge-w: 48px; --edge-h: 24px }
+  :root[data-look=camp] { --edge-w: 42px }
+  .top { height: 4.75rem; gap: .5rem }
+  .top .wide, .themes span { display: none }
+  .top nav { --pad: .6rem }
+  .themes button { padding: 0 .25rem; height: 2.75rem; width: 2.75rem; justify-content: center }
+  .logo img:first-child { width: 2.25rem; height: 2.25rem }
+  .logo img:last-child { height: 1.75rem }
+  .hero { min-height: min(100svh, 52rem) }
+  .hero .wrap { padding-top: 6rem; padding-bottom: 23.5rem }
+  .hero .lead { margin-top: 1rem }
+  .store { margin-top: 1.5rem }
+  .scene { width: auto; height: 24rem; aspect-ratio: 1397 / 900; background-image: var(--scene-phone) }
+  .page { padding-block: 3rem 4rem }
+  .sheet { margin-top: 2rem; padding: 1.5rem 1.25rem 1.75rem; border-radius: 1.75rem }
+  .faces { gap: .25rem; justify-content: space-between; margin-inline: -.25rem }
+  .faces button { width: 3.5rem; height: 3.5rem; border-radius: 1.2rem }
+  .faces img { width: 3rem; height: 3rem }
+  .stamps { width: 7.5rem; top: auto; bottom: -1rem; right: .25rem }
+  .looks .wrap { padding-block: 3rem 6.5rem }
+  .cards { grid-template-columns: 1fr; gap: 2rem; margin-top: 1.5rem }
+  .card { border-radius: 1.75rem }
+  .card span { padding: .9rem 1.5rem }
+  .stays .wrap { padding-top: 4rem }
+  .phone { width: min(100%, 21rem); aspect-ratio: 100 / 176; margin: 3rem auto 0; padding: .6rem .6rem 0; border-radius: 3.6rem 3.6rem 0 0 }
+  .phone div { border-radius: 3rem 3rem 0 0 }
+  .foot .wrap { padding-top: 1rem }
+  .band .wrap { height: 19rem; padding-top: 6rem }
+  .peek { width: 10rem }
 }
-@media (max-width: 35rem) {
-  header { gap: .4rem }
-  nav { width: 100%; font-size: .88rem; gap: .3rem .9rem }
-  .switch { margin-left: auto; padding-inline: .8rem }
-  .hero { padding-top: .8rem }
-  .document { margin-top: .75rem }
-  .actions { font-size: .92rem; column-gap: 1rem }
-  .button { padding-inline: 1rem; gap: .55rem }
-  .paper { --cut: 1.75rem; padding-inline: 1.2rem }
-  figcaption { font-size: 1rem }
-  footer span { width: 100% }
+@media (max-width: 22.49rem) { .stamps { width: 5.75rem; bottom: -1.25rem; right: -.5rem } .top { gap: .25rem } .logo { gap: .25rem } .logo img:last-child { height: 1.35rem } .top nav { --pad: .4rem } }
+@media (min-width: 48rem) {
+  :root { --gutter: 2.5rem }
+  .hero .wrap { padding-bottom: 16rem }
+  .page .wrap { display: grid; grid-template-columns: minmax(0, 37.5rem) minmax(0, 1fr); gap: 5rem; align-items: center; padding-bottom: 7rem }
+  .page .sheet { grid-area: 1 / 1; margin-top: -12.5rem; padding: 2.25rem 2.5rem 2.5rem }
+  .page .say { grid-area: 1 / 2 }
+  .stays .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 24rem; gap: 5rem; align-items: center; padding-top: 6rem }
+  .phone { height: 42rem; padding: .7rem .7rem 0; border-radius: 4.1rem 4.1rem 0 0 }
+  .phone div { border-radius: 3.4rem 3.4rem 0 0 }
 }
-@media (forced-colors: active) {
-  .button, .switch, .selected b { outline: 1px solid ButtonText }
+@media (min-width: 48rem) and (max-width: 74.99rem) {
+  .page .wrap { gap: 3rem; grid-template-columns: minmax(0, 30rem) minmax(0, 1fr) }
+  .stamps { width: 10rem }
+  .stays .wrap { gap: 3rem; grid-template-columns: minmax(0, 1fr) 20rem }
+  .phone { height: 35.5rem; border-radius: 3.6rem 3.6rem 0 0 }
+  .phone div { border-radius: 2.9rem 2.9rem 0 0 }
 }
+
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .hero .wrap { padding-bottom: 32rem }
+  .page .wrap { padding-top: 5rem }
+  .page .sheet { margin-top: 0 }
+}
+
+/* Motion, each one started by the reader: the other look opens out of the picture that was picked */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: none }
+  ::view-transition-new(root) { animation: open .7s cubic-bezier(.5, 0, .2, 1) both; mix-blend-mode: normal }
+  @keyframes open { from { clip-path: circle(0 at var(--x, 50%) var(--y, 50%)) } to { clip-path: circle(150vmax at var(--x, 50%) var(--y, 50%)) } }
+}
+@media (prefers-reduced-motion: reduce) { .sheet.is-confirmed, .sheet.is-confirmed .stamp { animation: none; transition: none } }
+@media print { .top, .scene { display: none } body, .band, .foot, .doc { background: #fff; color: #000 } }
